@@ -1,0 +1,137 @@
+:root {
+  --color-bg: #10131a;
+  --color-surface: #1b1f2a;
+  --color-display: #0b0e14;
+  --color-key: #2a3040;
+  --color-key-hover: #353c50;
+  --color-operator: #3d5afe;
+  --color-sci: #00897b;
+  --color-clear: #e53935;
+  --color-equals: #43a047;
+  --color-text: #f5f7fa;
+  --color-text-muted: #8b93a7;
+
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --gap: 10px;
+  --pad: 20px;
+
+  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-display: 2.5rem;
+  --font-size-history: 0.95rem;
+  --font-size-key: 1.15rem;
+  --font-size-title: 1.35rem;
+
+  --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.calculator {
+  width: 340px;
+  padding: var(--pad);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  margin-bottom: var(--gap);
+  font-size: var(--font-size-title);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.display {
+  padding: var(--pad);
+  margin-bottom: var(--gap);
+  background-color: var(--color-display);
+  border-radius: var(--radius-sm);
+  text-align: right;
+  overflow: hidden;
+}
+
+.display-history {
+  min-height: 1.2em;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-history);
+}
+
+.display-value {
+  display: block;
+  font-size: var(--font-size-display);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+.btn {
+  padding: 16px 0;
+  background-color: var(--color-key);
+  color: var(--color-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--font-size-key);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-key-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-wide {
+  grid-column: span 2;
+}
+
+.btn-operator {
+  background-color: var(--color-operator);
+}
+
+.btn-sci {
+  background-color: var(--color-sci);
+}
+
+.btn-clear {
+  background-color: var(--color-clear);
+}
+
+.btn-equals {
+  background-color: var(--color-equals);
+}
+
+.btn-operator:hover,
+.btn-sci:hover,
+.btn-clear:hover,
+.btn-equals:hover {
+  filter: brightness(1.15);
+}
+
+.btn sup {
+  font-size: 0.7em;
+}
