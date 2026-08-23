@@ -23,6 +23,7 @@
   --font-size-title: 1.35rem;
 
   --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --transition-fast: 150ms ease;
 }
 
 * {
@@ -42,7 +43,8 @@ body {
 }
 
 .calculator {
-  width: 340px;
+  width: 100%;
+  max-width: 340px;
   padding: var(--pad);
   background-color: var(--color-surface);
   border-radius: var(--radius-lg);
@@ -94,7 +96,7 @@ body {
   font-family: inherit;
   font-size: var(--font-size-key);
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.05s ease;
+  transition: background-color var(--transition-fast), transform 0.05s ease;
 }
 
 .btn:hover {

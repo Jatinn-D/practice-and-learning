@@ -3,27 +3,64 @@
 const displayEl = document.getElementById('display');
 const historyEl = document.getElementById('history');
 
+/* ---------- Core arithmetic ---------- */
+
+function add(a, b) {
+  return a + b;
+}
+
+function subtract(a, b) {
+  return a - b;
+}
+
+function multiply(a, b) {
+  return a * b;
+}
+
+function divide(a, b) {
+  if (b === 0) {
+    return NaN;
+  }
+  return a / b;
+}
+
+function power(a, b) {
+  return Math.pow(a, b);
+}
+
+/* ---------- Operator dispatch ---------- */
+
+const OPERATIONS = {
+  '+': add,
+  '-': subtract,
+  '*': multiply,
+  '/': divide,
+  '^': power
+};
+
+const OPERATOR_SYMBOLS = {
+  '+': '+',
+  '-': '−',
+  '*': '×',
+  '/': '÷',
+  '^': '^'
+};
+
+function operate(operator, a, b) {
+  const operation = OPERATIONS[operator];
+  if (!operation) {
+    throw new Error(`Unknown operator: ${operator}`);
+  }
+  return operation(a, b);
+}
+
+/* ---------- Calculator state ---------- */
+
 const state = {
   current: '0',
   previous: null,
   operator: null,
   overwrite: false
-};
-
-const OPERATIONS = {
-  '+': (a, b) => a + b,
-  '-': (a, b) => a - b,
-  '*': (a, b) => a * b,
-  '/': (a, b) => (b === 0 ? NaN : a / b),
-  '^': (a, b) => Math.pow(a, b)
-};
-
-const OPERATOR_SYMBOLS = {
-  '+': '+',
-  '-': '\u2212',
-  '*': '\u00D7',
-  '/': '\u00F7',
-  '^': '^'
 };
 
 function formatNumber(value) {
@@ -39,6 +76,8 @@ function render() {
     ? ''
     : `${state.previous} ${OPERATOR_SYMBOLS[state.operator]}`;
 }
+
+/* ---------- Input handlers ---------- */
 
 function appendDigit(digit) {
   if (state.current === 'Error') {
@@ -74,7 +113,7 @@ function squareRoot() {
   render();
 }
 
-function power() {
+function choosePower() {
   chooseOperator('^');
 }
 
@@ -98,9 +137,16 @@ function equals() {
   if (state.previous === null || state.operator === null) {
     return;
   }
+
   const a = parseFloat(state.previous);
   const b = parseFloat(state.current);
-  const result = OPERATIONS[state.operator](a, b);
+
+  let result;
+  try {
+    result = operate(state.operator, a, b);
+  } catch (error) {
+    result = NaN;
+  }
 
   state.current = formatNumber(result);
   state.previous = null;
@@ -117,10 +163,12 @@ function clearAll() {
   render();
 }
 
+/* ---------- Wiring ---------- */
+
 const ACTIONS = {
   clear: clearAll,
   sqrt: squareRoot,
-  power: power,
+  power: choosePower,
   decimal: appendDecimal,
   equals: equals
 };
