@@ -69,7 +69,15 @@ function appendDecimal() {
 
 function squareRoot() {
   const value = parseFloat(state.current);
-  state.current = value < 0 ? 'Error' : formatNumber(Math.sqrt(value));
+
+  // Reject anything Math.sqrt cannot map to a real number before calling it,
+  // rather than relying on formatNumber to catch the resulting NaN.
+  if (!Number.isFinite(value) || value < 0) {
+    state.current = 'Error';
+  } else {
+    state.current = formatNumber(Math.sqrt(value));
+  }
+
   state.overwrite = true;
   render();
 }
