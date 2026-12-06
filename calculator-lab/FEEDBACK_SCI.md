@@ -1,0 +1,1 @@
+Worker B: Your square root function in script.js throws NaN on negative numbers. Add input validation.
