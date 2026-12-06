@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ChemistryBanner — Preview</title>
+<style>
+  /* Theme tokens (mirrors your globals.css). Contralto is a local font in your
+     app, so this preview falls back to an elegant serif — letters will look
+     slightly different here than on your real site. */
+  :root {
+    --color-bg: #f8f9ed;
+    --font-sans: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
+  }
+  * , *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-bg); }
+  .preview-note {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #8b6fa0;
+    text-align: center;
+    padding: 14px 12px 0;
+  }
+
+  /* ====== component styles (identical to ChemistryBanner.tsx) ====== */
+  .cb-hero {
+    position: relative;
+    width: 100%;
+    padding: clamp(2rem, 6vw, 5rem) 1rem clamp(3rem, 8vw, 6rem);
+    overflow: hidden;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #ffffff 0%, var(--color-bg, #f8f9ed) 38%),
+      linear-gradient(180deg, #eaf3ef 0%, var(--color-bg, #f8f9ed) 55%, #efe9f3 100%);
+  }
+  .cb-stage { position: relative; max-width: 1100px; margin: 0 auto; }
+
+  .cb-rope {
+    position: absolute; top: 0; left: -2%; width: 104%;
+    height: clamp(60px, 9vw, 110px); pointer-events: none;
+  }
+  .cb-rope-shadow { stroke: rgba(94, 64, 117, 0.10); stroke-width: 7; }
+  .cb-rope-main   { stroke: #c9a96a; stroke-width: 5; stroke-linecap: round; }
+  .cb-rope-strand { stroke: #e4cf9c; stroke-width: 1.6; stroke-dasharray: 5 6; stroke-linecap: round; }
+
+  .cb-row {
+    position: relative; display: flex; justify-content: center; align-items: flex-start;
+    gap: clamp(2px, 1.1vw, 14px); padding: 0; margin: 0; list-style: none;
+    padding-top: clamp(14px, 2.6vw, 30px);
+  }
+  .cb-peg { position: relative; margin-top: var(--cb-drop); display: flex; flex-direction: column; align-items: center; }
+
+  .cb-pin {
+    position: relative; z-index: 3; width: clamp(9px, 1.1vw, 13px); height: clamp(20px, 2.6vw, 30px);
+    border-radius: 3px;
+    background: linear-gradient(180deg, #e8c98f 0%, #cda35f 55%, #b6883f 100%);
+    box-shadow: inset 0 0 0 1px rgba(120, 80, 30, 0.25), 0 1px 2px rgba(80, 50, 10, 0.25);
+    margin-bottom: -4px;
+  }
+  .cb-pin-spring {
+    position: absolute; top: 38%; left: 50%; width: 70%; height: 2px; transform: translateX(-50%);
+    background: rgba(110, 70, 25, 0.45); border-radius: 2px; box-shadow: 0 3px 0 rgba(110, 70, 25, 0.30);
+  }
+
+  .cb-cloth {
+    width: clamp(54px, 8vw, 96px); transform-origin: top center;
+    transition: transform 1.1s cubic-bezier(0.22, 1.4, 0.36, 1); will-change: transform;
+  }
+  .cb-swing { transform-origin: top center; will-change: transform; }
+  .cb-cloth-inner {
+    position: relative; width: 100%; aspect-ratio: 0.62 / 1; color: var(--cb-cloth);
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 38%),
+      linear-gradient(180deg, color-mix(in srgb, var(--cb-cloth) 88%, #ffffff) 0%, var(--cb-cloth) 30%, color-mix(in srgb, var(--cb-cloth) 82%, #5e4075) 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+    box-shadow: inset 0 2px 6px rgba(255,255,255,0.5), inset 0 -10px 22px rgba(94,64,117,0.16);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .cb-cloth-inner::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(0deg, rgba(94,64,117,0.05) 0 2px, transparent 2px 5px);
+    mix-blend-mode: overlay; pointer-events: none;
+  }
+
+  .cb-formula {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-family: var(--font-mono); font-size: clamp(7px, 1vw, 11px); letter-spacing: 0.04em;
+    color: #5e4075; opacity: 0.20; white-space: nowrap; pointer-events: none;
+  }
+  .cb-formula-top { top: 9%; }
+  .cb-formula-bottom { bottom: 16%; }
+  .cb-motif {
+    position: absolute; top: 50%; left: 50%; width: 66%; height: 66%;
+    transform: translate(-50%, -50%); color: #5e4075; opacity: 0.16; pointer-events: none;
+  }
+
+  .cb-letter {
+    position: relative; z-index: 2;
+    font-family: var(--font-sans); font-weight: 700; font-size: clamp(26px, 4.6vw, 56px); line-height: 1;
+    background: linear-gradient(180deg, #fff7d6 0%, #f3da8f 28%, #e0b659 52%, #c79238 74%, #a9762c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5), 0 2px 1px rgba(120, 80, 20, 0.35), 0 3px 3px rgba(80, 50, 10, 0.30);
+    filter: drop-shadow(0 2px 2px rgba(70, 45, 10, 0.28));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cb-swing { animation: cb-sway var(--cb-dur, 5s) ease-in-out var(--cb-delay, 0s) infinite; }
+    .cb-cloth-inner { transform-origin: top center;
+      animation: cb-flutter calc(var(--cb-dur, 5s) * 0.78) ease-in-out var(--cb-delay, 0s) infinite; }
+  }
+  @keyframes cb-sway {
+    0%   { transform: rotate(calc(var(--cb-tilt) * -2.4deg)); }
+    50%  { transform: rotate(calc(var(--cb-tilt) *  2.4deg)); }
+    100% { transform: rotate(calc(var(--cb-tilt) * -2.4deg)); }
+  }
+  @keyframes cb-flutter {
+    0%   { transform: perspective(620px) rotateY(0deg)  skewX(0deg); }
+    28%  { transform: perspective(620px) rotateY(10deg) skewX(2.2deg); }
+    55%  { transform: perspective(620px) rotateY(-2deg) skewX(-0.6deg); }
+    78%  { transform: perspective(620px) rotateY(-9deg) skewX(-2deg); }
+    100% { transform: perspective(620px) rotateY(0deg)  skewX(0deg); }
+  }
+  .cb-peg:hover .cb-swing, .cb-peg:focus-within .cb-swing { animation-play-state: paused; }
+  .cb-peg:hover .cb-cloth, .cb-peg:focus-within .cb-cloth { transform: rotate(9deg) translateY(-2px); }
+
+  @media (max-width: 520px) {
+    .cb-formula { opacity: 0.13; }
+    .cb-motif { opacity: 0.11; }
+    .cb-row { gap: 2px; }
+  }
+</style>
+</head>
+<body>
+  <section class="cb-hero" aria-label="Chemistry">
+    <div class="cb-stage" role="img" aria-label="chemistry">
+      <svg class="cb-rope" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 0 36 Q 500 116 1000 36" class="cb-rope-shadow" fill="none" />
+        <path d="M 0 30 Q 500 110 1000 30" class="cb-rope-main" fill="none" />
+        <path d="M 0 30 Q 500 110 1000 30" class="cb-rope-strand" fill="none" />
+      </svg>
+
+      <ul class="cb-row">
+        <!-- C : gold, atom -->
+        <li class="cb-peg" aria-hidden="true" style="--cb-cloth:#e9deb5; --cb-drop:0px;  --cb-delay:0.00s; --cb-dur:4.60s; --cb-tilt:1;">
+          <span class="cb-pin"><span class="cb-pin-spring"></span></span>
+          <div class="cb-cloth"><div class="cb-swing"><div class="cb-cloth-inner">
+            <span class="cb-formula cb-formula-top">CH&#8324;</span>
+            <svg class="cb-motif" viewBox="0 0 60 60"><circle cx="30" cy="30" r="4" fill="currentColor"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(60 30 30)"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(120 30 30)"/></svg>
+            <span class="cb-formula cb-formula-bottom">CH&#8324;</span>
+            <span class="cb-letter">C</span>
+          </div></div></div>
+        </li>
+        <!-- H : teal, molecule -->
+        <li class="cb-peg" aria-hidden="true" style="--cb-cloth:#c8e0da; --cb-drop:10px; --cb-delay:0.37s; --cb-dur:5.10s; --cb-tilt:-1;">
+          <span class="cb-pin"><span class="cb-pin-spring"></span></span>
+          <div class="cb-cloth"><div class="cb-swing"><div class="cb-cloth-inner">
+            <span class="cb-formula cb-formula-top">H&#8322;O</span>
+            <svg class="cb-motif" viewBox="0 0 60 60"><line x1="14" y1="40" x2="30" y2="22" stroke="currentColor" stroke-width="2"/><line x1="30" y1="22" x2="46" y2="40" stroke="currentColor" stroke-width="2"/><line x1="30" y1="22" x2="30" y2="6" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="40" r="6" fill="currentColor"/><circle cx="46" cy="40" r="6" fill="currentColor"/><circle cx="30" cy="22" r="7" fill="currentColor"/><circle cx="30" cy="6" r="4" fill="currentColor"/></svg>
+            <span class="cb-formula cb-formula-bottom">H&#8322;O</span>
+            <span class="cb-letter">H</span>
+          </div></div></div>
+        </li>
+        <!-- E : lilac, benzene -->
+        <li class="cb-peg" aria-hidden="true" style="--cb-cloth:#d4c5e2; --cb-drop:18px; --cb-delay:0.74s; --cb-dur:5.60s; --cb-tilt:1;">
+          <span class="cb-pin"><span class="cb-pin-spring"></span></span>
+          <div class="cb-cloth"><div class="cb-swing"><div class="cb-cloth-inner">
+            <span class="cb-formula cb-formula-top">C&#8326;H&#8326;</span>
+            <svg class="cb-motif" viewBox="0 0 60 60"><polygon points="30,8 50,19 50,41 30,52 10,41 10,19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="30" r="11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="cb-formula cb-formula-bottom">C&#8326;H&#8326;</span>
+            <span class="cb-letter">E</span>
+          </div></div></div>
+        </li>
+        <!-- M : deep lilac, atom -->
+        <li class="cb-peg" aria-hidden="true" style="--cb-cloth:#b89cd0; --cb-drop:24px; --cb-delay:1.11s; --cb-dur:4.60s; --cb-tilt:-1;">
+          <span class="cb-pin"><span class="cb-pin-spring"></span></span>
+          <div class="cb-cloth"><div class="cb-swing"><div class="cb-cloth-inner">
+            <span class="cb-formula cb-formula-top">NaCl</span>
+            <svg class="cb-motif" viewBox="0 0 60 60"><circle cx="30" cy="30" r="4" fill="currentColor"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(60 30 30)"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(120 30 30)"/></svg>
+            <span class="cb-formula cb-formula-bottom">NaCl</span>
+            <span class="cb-letter">M</span>
+          </div></div></div>
+        </li>
+        <!-- I : mint, molecule -->
+        <li class="cb-peg" aria-hidden="true" style="--cb-cloth:#daeae4; --cb-drop:27px; --cb-delay:1.48s; --cb-dur:5.10s; --cb-tilt:1;">
+          <span class="cb-pin"><span class="cb-pin-spring"></span></span>
+          <div class="cb-cloth"><div class="cb-swing"><div class="cb-cloth-inner">
+            <span class="cb-formula cb-formula-top">H&#8322;SO&#8324;</span>
+            <svg class="cb-motif" viewBox="0 0 60 60"><line x1="14" y1="40" x2="30" y2="22" stroke="currentColor" stroke-width="2"/><line x1="30" y1="22" x2="46" y2="40" stroke="currentColor" stroke-width="2"/><line x1="30" y1="22" x2="30" y2="6" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="40" r="6" fill="currentColor"/><circle cx="46" cy="40" r="6" fill="currentColor"/><circle cx="30" cy="22" r="7" fill="currentColor"/><circle cx="30" cy="6" r="4" fill="currentColor"/></svg>
+            <span class="cb-formula cb-formula-bottom">H&#8322;SO&#8324;</span>
+            <span class="cb-letter">I</span>
+          </div></div></div>
+        </li>
+        <!-- S : plum tint, benzene -->
+        <li class="cb-peg" aria-hidden="true" style="--cb-cloth:#cbb3df; --cb-drop:24px; --cb-delay:1.85s; --cb-dur:5.60s; --cb-tilt:-1;">
+          <span class="cb-pin"><span class="cb-pin-spring"></span></span>
+          <div class="cb-cloth"><div class="cb-swing"><div class="cb-cloth-inner">
+            <span class="cb-formula cb-formula-top">CO&#8322;</span>
+            <svg class="cb-motif" viewBox="0 0 60 60"><polygon points="30,8 50,19 50,41 30,52 10,41 10,19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="30" r="11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="cb-formula cb-formula-bottom">CO&#8322;</span>
+            <span class="cb-letter">S</span>
+          </div></div></div>
+        </li>
+        <!-- T : muted plum, atom -->
+        <li class="cb-peg" aria-hidden="true" style="--cb-cloth:#a98fc4; --cb-drop:18px; --cb-delay:2.22s; --cb-dur:4.60s; --cb-tilt:1;">
+          <span class="cb-pin"><span class="cb-pin-spring"></span></span>
+          <div class="cb-cloth"><div class="cb-swing"><div class="cb-cloth-inner">
+            <span class="cb-formula cb-formula-top">O&#8322;</span>
+            <svg class="cb-motif" viewBox="0 0 60 60"><circle cx="30" cy="30" r="4" fill="currentColor"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(60 30 30)"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(120 30 30)"/></svg>
+            <span class="cb-formula cb-formula-bottom">O&#8322;</span>
+            <span class="cb-letter">T</span>
+          </div></div></div>
+        </li>
+        <!-- R : teal, molecule -->
+        <li class="cb-peg" aria-hidden="true" style="--cb-cloth:#c8e0da; --cb-drop:10px; --cb-delay:2.59s; --cb-dur:5.10s; --cb-tilt:-1;">
+          <span class="cb-pin"><span class="cb-pin-spring"></span></span>
+          <div class="cb-cloth"><div class="cb-swing"><div class="cb-cloth-inner">
+            <span class="cb-formula cb-formula-top">C&#8322;H&#8325;OH</span>
+            <svg class="cb-motif" viewBox="0 0 60 60"><line x1="14" y1="40" x2="30" y2="22" stroke="currentColor" stroke-width="2"/><line x1="30" y1="22" x2="46" y2="40" stroke="currentColor" stroke-width="2"/><line x1="30" y1="22" x2="30" y2="6" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="40" r="6" fill="currentColor"/><circle cx="46" cy="40" r="6" fill="currentColor"/><circle cx="30" cy="22" r="7" fill="currentColor"/><circle cx="30" cy="6" r="4" fill="currentColor"/></svg>
+            <span class="cb-formula cb-formula-bottom">C&#8322;H&#8325;OH</span>
+            <span class="cb-letter">R</span>
+          </div></div></div>
+        </li>
+        <!-- Y : gold, benzene -->
+        <li class="cb-peg" aria-hidden="true" style="--cb-cloth:#e9deb5; --cb-drop:0px;  --cb-delay:2.96s; --cb-dur:5.60s; --cb-tilt:1;">
+          <span class="cb-pin"><span class="cb-pin-spring"></span></span>
+          <div class="cb-cloth"><div class="cb-swing"><div class="cb-cloth-inner">
+            <span class="cb-formula cb-formula-top">NH&#8323;</span>
+            <svg class="cb-motif" viewBox="0 0 60 60"><polygon points="30,8 50,19 50,41 30,52 10,41 10,19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="30" r="11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="cb-formula cb-formula-bottom">NH&#8323;</span>
+            <span class="cb-letter">Y</span>
+          </div></div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</body>
+</html>
