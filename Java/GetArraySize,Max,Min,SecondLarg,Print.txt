@@ -1,0 +1,59 @@
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner myobj = new Scanner(System.in);
+        System.out.println("enter array size");
+        int n = myobj.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            System.out.println("enter element for array");
+            arr[i] = myobj.nextInt();
+        }
+        System.out.println("The array");
+        for(int j: arr){
+            System.out.println(j);
+        }
+        int[] maxi = new int[1];
+        for(int k=1; k<n; k++){
+            if(arr[k-1]<arr[k] && arr[k]>maxi[0]){
+                maxi[0]=arr[k];
+            }else if(arr[k-1]>maxi[0]){
+                maxi[0]=arr[k-1];
+            }else{
+                continue;
+            }
+        }
+        System.out.println("Maximum is:");
+        System.out.println(maxi[0]);
+        
+        int[] mini = new  int[1];
+        mini[0]=arr[0];
+        for(int l=1; l<n; l++){
+            if(arr[l-1]<arr[l] && arr[l-1]<mini[0]){
+                mini[0]=arr[l-1];
+            } else if(arr[l]<mini[0]){
+                mini[0]=arr[l];
+            } else{
+                continue;
+            }
+        }
+        
+        System.out.println("Minimum is:");
+        System.out.println(mini[0]);
+        
+        int[] secLarg = new int[1];
+        secLarg[0] = 1;
+        for (int c=0; c<n; c++){
+            if(arr[c]<maxi[0] && arr[c]>secLarg[0]){
+                secLarg[0] = arr[c];
+            }else if(arr[c]==maxi[0]){
+                continue;
+            }
+        }
+        
+        System.out.println("Second Largest is:" + secLarg[0]);
+        
+        
+    }
+}

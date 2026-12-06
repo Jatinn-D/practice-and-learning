@@ -1,0 +1,21 @@
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {1,2,3,4,5,6};
+        int key = 10;
+        int a = 0;
+        for(int i=0; i<arr.length; i++){
+            if(arr[i] == key){
+                a = a+1;
+                break;
+            }
+        }
+        if (a==1){
+            System.out.println(a);
+        }else{
+            System.out.println(a-1);
+        }
+    }
+}
