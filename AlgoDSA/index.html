@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlgoPath — Your Amazon DSA Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F5F8; --card:#FFFFFF; --ink:#1B2036; --muted:#6A7286; --faint:#9AA1B2;
+    --line:#E7E8EF; --line2:#EFF0F5;
+    --primary:#5A56E0; --primary-soft:#EDECFD; --primary-ink:#3B37B8;
+    --coral:#FF6B5E; --coral-soft:#FFEDEB;
+    --easy:#12A150; --easy-soft:#E4F6EC;
+    --med:#E08A00; --med-soft:#FCF1DE;
+    --hard:#E0466E; --hard-soft:#FCE7EE;
+    --done:#12A150;
+    --shadow:0 1px 2px rgba(27,32,54,.04),0 8px 24px rgba(27,32,54,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--primary);text-decoration:none}
+  code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--line2);
+    padding:2px 6px;border-radius:5px;color:var(--primary-ink)}
+
+  /* ---------- Top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(244,245,248,.9);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:18px;letter-spacing:-.02em}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--primary),#8A78FF);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+  .brand small{color:var(--faint);font-weight:500;font-family:'Inter';font-size:12px;margin-left:2px}
+  .grow{flex:1}
+  .whoami{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+  .whoami input{border:1px solid var(--line);background:var(--card);border-radius:8px;
+    padding:5px 9px;font-family:inherit;font-size:13px;color:var(--ink);width:110px}
+  .whoami input:focus{outline:none;border-color:var(--primary)}
+  .obar{display:flex;align-items:center;gap:10px}
+  .obar .track{width:130px;height:9px;background:var(--line);border-radius:20px;overflow:hidden}
+  .obar .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),#8A78FF);
+    border-radius:20px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+  .obar .lab{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+  .btn{font-family:'Inter';font-weight:600;font-size:13px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);border-radius:9px;padding:8px 13px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;transition:.15s;box-shadow:var(--shadow)}
+  .btn:hover{border-color:var(--primary);color:var(--primary-ink)}
+  .btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .btn.primary:hover{background:#4a46d0;color:#fff}
+
+  /* ---------- Shell ---------- */
+  .shell{max-width:1180px;margin:0 auto;padding:20px;display:grid;
+    grid-template-columns:270px 1fr;gap:20px;align-items:start}
+
+  /* ---------- Sidebar ---------- */
+  .side{position:sticky;top:78px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;box-shadow:var(--shadow);overflow:hidden;max-height:calc(100vh - 100px);
+    display:flex;flex-direction:column}
+  .side h3{margin:0;padding:15px 16px 10px;font-family:'Space Grotesk';font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .navlist{overflow-y:auto;padding:0 8px 10px}
+  .navitem{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;
+    cursor:pointer;transition:.12s}
+  .navitem:hover{background:var(--line2)}
+  .navitem.active{background:var(--primary-soft)}
+  .navitem.active .nname{color:var(--primary-ink);font-weight:600}
+  .nnum{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);min-width:18px}
+  .nname{flex:1;font-size:13.5px;line-height:1.3}
+  .ring{width:26px;height:26px;flex-shrink:0}
+  .ring circle{fill:none;stroke-width:3.5}
+  .ring .bgc{stroke:var(--line)}
+  .ring .fgc{stroke:var(--easy);stroke-linecap:round;transition:stroke-dashoffset .5s}
+  .nmini{font-family:'JetBrains Mono',monospace;font-size:9px;fill:var(--muted)}
+
+  /* ---------- Main ---------- */
+  .main{min-width:0}
+  .crumb{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--faint);
+    letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .ttl{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(24px,3.5vw,32px);
+    letter-spacing:-.02em;margin:0 0 4px}
+  .tag{color:var(--muted);font-size:15px;margin:0 0 18px}
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .tab{font-family:'Inter';font-weight:600;font-size:14px;color:var(--muted);background:none;
+    border:none;padding:10px 4px;margin-right:16px;cursor:pointer;position:relative}
+  .tab.active{color:var(--primary-ink)}
+  .tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;
+    background:var(--primary);border-radius:2px}
+  .tab .pill{background:var(--line2);color:var(--muted);font-family:'JetBrains Mono';font-size:11px;
+    padding:1px 7px;border-radius:20px;margin-left:6px}
+  .tab.active .pill{background:var(--primary-soft);color:var(--primary-ink)}
+
+  /* Learn */
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:24px 26px;margin-bottom:16px}
+  .lesson h4{font-family:'Space Grotesk';font-size:17px;margin:22px 0 8px;letter-spacing:-.01em}
+  .lesson h4:first-child{margin-top:0}
+  .lesson p{margin:0 0 12px}
+  .lesson ul{margin:0 0 12px;padding-left:20px}
+  .lesson li{margin-bottom:5px}
+  .callout{background:var(--primary-soft);border-radius:12px;padding:13px 16px;margin:14px 0;
+    font-size:14px;color:var(--primary-ink);display:flex;gap:10px}
+  .callout b{font-weight:700}
+  .callout .ic{font-size:16px;line-height:1.4}
+  .amazon{background:var(--coral-soft);color:#B23B30}
+  .figure{background:#FBFBFD;border:1px solid var(--line2);border-radius:14px;padding:18px;
+    margin:16px 0;text-align:center}
+  .figure svg{max-width:100%;height:auto}
+  .figcap{font-size:12.5px;color:var(--faint);margin-top:10px;font-style:italic}
+  .cxtable{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13.5px}
+  .cxtable th,.cxtable td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2)}
+  .cxtable th{font-family:'Space Grotesk';font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .cxtable td code{background:none;padding:0}
+  .steps{counter-reset:s;padding:0;margin:12px 0;list-style:none}
+  .steps li{position:relative;padding:8px 0 8px 40px;border-bottom:1px dashed var(--line2)}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:7px;
+    width:26px;height:26px;background:var(--primary-soft);color:var(--primary-ink);
+    border-radius:50%;display:grid;place-items:center;font-family:'JetBrains Mono';font-weight:700;font-size:12px}
+
+  /* Practice */
+  .pintro{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    margin-bottom:14px;flex-wrap:wrap}
+  .pintro .note{font-size:13.5px;color:var(--muted);max-width:640px}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .fchip{font-family:'JetBrains Mono';font-size:11.5px;padding:5px 11px;border-radius:8px;
+    border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+  .fchip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .fchip.hot.active{background:var(--coral);border-color:var(--coral)}
+  .prob{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 15px;margin-bottom:9px;box-shadow:var(--shadow);transition:.12s}
+  .prob:hover{border-color:#D6D6EC}
+  .prob.done{background:#FBFCFB}
+  .prob.done .pn{color:var(--faint);text-decoration:line-through}
+  .idx{font-family:'JetBrains Mono';font-size:12px;color:var(--faint);min-width:22px;text-align:right}
+  .cb{appearance:none;-webkit-appearance:none;min-width:22px;height:22px;border:2px solid #C9CBDC;
+    border-radius:7px;cursor:pointer;position:relative;transition:.15s;background:#fff}
+  .cb:hover{border-color:var(--easy)}
+  .cb:checked{background:var(--easy);border-color:var(--easy)}
+  .cb:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:11px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  .pmid{flex:1;min-width:0}
+  .pn{font-size:14.5px;font-weight:500;color:var(--ink)}
+  .pn:hover{color:var(--primary)}
+  .pblurb{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .pright{display:flex;align-items:center;gap:9px;flex-shrink:0}
+  .freq{font-size:13px}
+  .diff{font-family:'JetBrains Mono';font-weight:700;font-size:10px;padding:3px 8px;border-radius:6px}
+  .diff.E{color:var(--easy);background:var(--easy-soft)}
+  .diff.M{color:var(--med);background:var(--med-soft)}
+  .diff.H{color:var(--hard);background:var(--hard-soft)}
+  .ask{border:1px solid var(--line);background:var(--card);border-radius:8px;width:30px;height:30px;
+    display:grid;place-items:center;cursor:pointer;font-size:14px;transition:.12s}
+  .ask:hover{background:var(--primary-soft);border-color:var(--primary)}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;padding:11px 18px;border-radius:11px;font-size:13.5px;
+    font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.2);
+    display:flex;align-items:center;gap:8px;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* mobile */
+  .menubtn{display:none}
+  @media(max-width:860px){
+    .shell{grid-template-columns:1fr;padding:14px}
+    .side{position:fixed;left:14px;right:14px;top:70px;z-index:40;max-height:70vh;display:none}
+    .side.open{display:flex}
+    .menubtn{display:inline-flex}
+    .whoami{display:none}
+    .obar .track{width:80px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <button class="btn menubtn" id="menuBtn" aria-label="topics">☰</button>
+    <div class="brand"><span class="logo">A</span>AlgoPath<small>· Amazon DSA</small></div>
+    <div class="grow"></div>
+    <div class="whoami">Studying as <input id="nameIn" placeholder="your name" maxlength="16"></div>
+    <div class="obar" title="overall progress">
+      <div class="track"><div class="fill" id="oFill"></div></div>
+      <span class="lab" id="oLab">0 / 0</span>
+    </div>
+    <button class="btn primary" id="exportBtn">📋 Progress for Claude</button>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <h3>The Path</h3>
+    <div class="navlist" id="nav"></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CURRICULUM  —  freq: 'hot'🔥 | 'common'⭐ | ''
+   diff: E|M|H   slug: leetcode slug (name links there)
+   Lessons written in plain language; SVG diagrams inline.
+========================================================= */
+const LC = s => s ? `https://leetcode.com/problems/${s}/` : null;
+
+// reusable tiny diagram helpers -> return SVG strings
+const svgArrHash = `
+<svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<text x="10" y="24" font-size="12" fill="#6A7286">array = [2, 7, 11, 15]   target = 9</text>
+<g>
+<rect x="10" y="40" width="52" height="40" rx="7" fill="#EDECFD" stroke="#5A56E0"/><text x="36" y="65" font-size="15" fill="#3B37B8" text-anchor="middle">2</text>
+<rect x="68" y="40" width="52" height="40" rx="7" fill="#EDECFD" stroke="#5A56E0"/><text x="94" y="65" font-size="15" fill="#3B37B8" text-anchor="middle">7</text>
+<rect x="126" y="40" width="52" height="40" rx="7" fill="#fff" stroke="#E7E8EF"/><text x="152" y="65" font-size="15" fill="#1B2036" text-anchor="middle">11</text>
+<rect x="184" y="40" width="52" height="40" rx="7" fill="#fff" stroke="#E7E8EF"/><text x="210" y="65" font-size="15" fill="#1B2036" text-anchor="middle">15</text>
+</g>
+<text x="300" y="52" font-size="12" fill="#6A7286">seen = { }</text>
+<text x="300" y="72" font-size="12" fill="#12A150">at 2 → need 7</text>
+<text x="300" y="92" font-size="12" fill="#12A150">at 7 → 2 seen ✓</text>
+<path d="M40 88 C90 120, 60 120, 94 88" fill="none" stroke="#FF6B5E" stroke-width="2"/>
+<text x="20" y="140" font-size="12" fill="#B23B30">O(1) lookup in the hash map replaces an O(n) scan.</text>
+</svg>`;
+
+const svgTwoP = `
+<svg viewBox="0 0 460 130" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<g>
+<rect x="20" y="45" width="46" height="40" rx="7" fill="#E4F6EC" stroke="#12A150"/><text x="43" y="70" font-size="14" text-anchor="middle" fill="#12A150">1</text>
+<rect x="72" y="45" width="46" height="40" rx="7" fill="#fff" stroke="#E7E8EF"/><text x="95" y="70" font-size="14" text-anchor="middle">3</text>
+<rect x="124" y="45" width="46" height="40" rx="7" fill="#fff" stroke="#E7E8EF"/><text x="147" y="70" font-size="14" text-anchor="middle">5</text>
+<rect x="176" y="45" width="46" height="40" rx="7" fill="#fff" stroke="#E7E8EF"/><text x="199" y="70" font-size="14" text-anchor="middle">8</text>
+<rect x="228" y="45" width="46" height="40" rx="7" fill="#FCE7EE" stroke="#E0466E"/><text x="251" y="70" font-size="14" text-anchor="middle" fill="#E0466E">11</text>
+</g>
+<text x="30" y="38" font-size="12" fill="#12A150">left →</text>
+<text x="232" y="38" font-size="12" fill="#E0466E">← right</text>
+<text x="300" y="55" font-size="12" fill="#6A7286">sum too big? move right in.</text>
+<text x="300" y="75" font-size="12" fill="#6A7286">too small? move left out.</text>
+<text x="20" y="115" font-size="12" fill="#5A56E0">Two ends walk inward → O(n), no nested loop.</text>
+</svg>`;
+
+const svgWindow = `
+<svg viewBox="0 0 460 130" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<rect x="70" y="40" width="150" height="46" rx="9" fill="#EDECFD" stroke="#5A56E0" stroke-dasharray="5 4"/>
+<g font-size="14" text-anchor="middle">
+<text x="35" y="70">a</text><text x="90" y="70" fill="#3B37B8">b</text><text x="145" y="70" fill="#3B37B8">c</text>
+<text x="200" y="70" fill="#3B37B8">a</text><text x="255" y="70">b</text><text x="310" y="70">c</text><text x="365" y="70">b</text>
+</g>
+<text x="70" y="30" font-size="11" fill="#5A56E0">window slides →</text>
+<path d="M225 63 L255 63" stroke="#FF6B5E" stroke-width="2" marker-end="url(#ar)"/>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#FF6B5E"/></marker></defs>
+<text x="20" y="115" font-size="12" fill="#5A56E0">Grow the window; shrink it when a rule breaks. Each item enters/leaves once → O(n).</text>
+</svg>`;
+
+const svgBinary = `
+<svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<g font-size="13" text-anchor="middle">
+<rect x="20" y="40" width="38" height="36" rx="6" fill="#fff" stroke="#E7E8EF"/><text x="39" y="63">1</text>
+<rect x="62" y="40" width="38" height="36" rx="6" fill="#fff" stroke="#E7E8EF"/><text x="81" y="63">3</text>
+<rect x="104" y="40" width="38" height="36" rx="6" fill="#fff" stroke="#E7E8EF"/><text x="123" y="63">5</text>
+<rect x="146" y="40" width="38" height="36" rx="6" fill="#EDECFD" stroke="#5A56E0"/><text x="165" y="63" fill="#3B37B8">7</text>
+<rect x="188" y="40" width="38" height="36" rx="6" fill="#fff" stroke="#E7E8EF"/><text x="207" y="63">9</text>
+<rect x="230" y="40" width="38" height="36" rx="6" fill="#fff" stroke="#E7E8EF"/><text x="249" y="63">11</text>
+<rect x="272" y="40" width="38" height="36" rx="6" fill="#fff" stroke="#E7E8EF"/><text x="291" y="63">13</text>
+</g>
+<text x="150" y="32" font-size="11" fill="#5A56E0">check middle</text>
+<text x="330" y="52" font-size="12" fill="#6A7286">target &lt; mid? go left.</text>
+<text x="330" y="70" font-size="12" fill="#6A7286">else go right.</text>
+<text x="20" y="105" font-size="12" fill="#5A56E0">Half the search space every step → O(log n).</text>
+</svg>`;
+
+const svgStack = `
+<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<g font-size="14" text-anchor="middle">
+<rect x="40" y="95" width="70" height="34" rx="6" fill="#EDECFD" stroke="#5A56E0"/><text x="75" y="118">( </text>
+<rect x="40" y="59" width="70" height="34" rx="6" fill="#EDECFD" stroke="#5A56E0"/><text x="75" y="82">[ </text>
+<rect x="40" y="23" width="70" height="34" rx="6" fill="#FFEDEB" stroke="#FF6B5E"/><text x="75" y="46" fill="#B23B30">{ ← top</text>
+</g>
+<text x="140" y="45" font-size="12" fill="#6A7286">push adds on top</text>
+<text x="140" y="80" font-size="12" fill="#6A7286">pop removes the top</text>
+<text x="140" y="115" font-size="12" fill="#5A56E0">Last In, First Out. Perfect for "most recent unmatched thing".</text>
+</svg>`;
+
+const svgTree = `
+<svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<line x1="230" y1="40" x2="150" y2="90" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="230" y1="40" x2="310" y2="90" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="150" y1="90" x2="110" y2="130" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="150" y1="90" x2="190" y2="130" stroke="#C9CBDC" stroke-width="2"/>
+<g font-size="13" text-anchor="middle">
+<circle cx="230" cy="40" r="20" fill="#EDECFD" stroke="#5A56E0"/><text x="230" y="45" fill="#3B37B8">8</text>
+<circle cx="150" cy="90" r="20" fill="#fff" stroke="#C9CBDC"/><text x="150" y="95">3</text>
+<circle cx="310" cy="90" r="20" fill="#fff" stroke="#C9CBDC"/><text x="310" y="95">10</text>
+<circle cx="110" cy="130" r="18" fill="#fff" stroke="#C9CBDC"/><text x="110" y="135">1</text>
+<circle cx="190" cy="130" r="18" fill="#fff" stroke="#C9CBDC"/><text x="190" y="135">6</text>
+</g>
+<text x="360" y="80" font-size="12" fill="#6A7286">most tree</text>
+<text x="360" y="97" font-size="12" fill="#6A7286">problems =</text>
+<text x="360" y="114" font-size="12" fill="#5A56E0">recursion</text>
+</svg>`;
+
+const svgGraph = `
+<svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<line x1="80" y1="40" x2="180" y2="40" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="80" y1="40" x2="80" y2="110" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="180" y1="40" x2="180" y2="110" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="180" y1="110" x2="280" y2="110" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="280" y1="110" x2="280" y2="40" stroke="#C9CBDC" stroke-width="2"/>
+<g font-size="13" text-anchor="middle">
+<circle cx="80" cy="40" r="18" fill="#E4F6EC" stroke="#12A150"/><text x="80" y="45">A</text>
+<circle cx="180" cy="40" r="18" fill="#EDECFD" stroke="#5A56E0"/><text x="180" y="45">B</text>
+<circle cx="80" cy="110" r="18" fill="#EDECFD" stroke="#5A56E0"/><text x="80" y="115">C</text>
+<circle cx="180" cy="110" r="18" fill="#EDECFD" stroke="#5A56E0"/><text x="180" y="115">D</text>
+<circle cx="280" cy="110" r="18" fill="#fff" stroke="#C9CBDC"/><text x="280" y="115">E</text>
+<circle cx="280" cy="40" r="18" fill="#fff" stroke="#C9CBDC"/><text x="280" y="45">F</text>
+</g>
+<text x="330" y="70" font-size="12" fill="#6A7286">BFS = layer</text>
+<text x="330" y="87" font-size="12" fill="#6A7286">by layer.</text>
+<text x="330" y="104" font-size="12" fill="#6A7286">DFS = go deep,</text>
+<text x="330" y="121" font-size="12" fill="#6A7286">then back.</text>
+</svg>`;
+
+const svgDP = `
+<svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<g font-size="13" text-anchor="middle">
+<rect x="20" y="45" width="46" height="38" rx="6" fill="#E4F6EC" stroke="#12A150"/><text x="43" y="69">1</text>
+<rect x="72" y="45" width="46" height="38" rx="6" fill="#E4F6EC" stroke="#12A150"/><text x="95" y="69">1</text>
+<rect x="124" y="45" width="46" height="38" rx="6" fill="#EDECFD" stroke="#5A56E0"/><text x="147" y="69" fill="#3B37B8">2</text>
+<rect x="176" y="45" width="46" height="38" rx="6" fill="#EDECFD" stroke="#5A56E0"/><text x="199" y="69" fill="#3B37B8">3</text>
+<rect x="228" y="45" width="46" height="38" rx="6" fill="#EDECFD" stroke="#5A56E0"/><text x="251" y="69" fill="#3B37B8">5</text>
+<rect x="280" y="45" width="46" height="38" rx="6" fill="#EDECFD" stroke="#5A56E0"/><text x="303" y="69" fill="#3B37B8">8</text>
+</g>
+<text x="147" y="35" font-size="11" fill="#5A56E0">= prev + prev</text>
+<text x="350" y="60" font-size="12" fill="#6A7286">store answers to</text>
+<text x="350" y="77" font-size="12" fill="#6A7286">subproblems,</text>
+<text x="350" y="94" font-size="12" fill="#6A7286">reuse them.</text>
+<text x="20" y="108" font-size="12" fill="#5A56E0">Never solve the same subproblem twice.</text>
+</svg>`;
+
+const svgHeap = `
+<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<line x1="150" y1="35" x2="90" y2="80" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="150" y1="35" x2="210" y2="80" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="90" y1="80" x2="60" y2="120" stroke="#C9CBDC" stroke-width="2"/>
+<line x1="90" y1="80" x2="120" y2="120" stroke="#C9CBDC" stroke-width="2"/>
+<g font-size="13" text-anchor="middle">
+<circle cx="150" cy="35" r="19" fill="#FFEDEB" stroke="#FF6B5E"/><text x="150" y="40" fill="#B23B30">1</text>
+<circle cx="90" cy="80" r="18" fill="#fff" stroke="#C9CBDC"/><text x="90" y="85">3</text>
+<circle cx="210" cy="80" r="18" fill="#fff" stroke="#C9CBDC"/><text x="210" y="85">2</text>
+<circle cx="60" cy="120" r="16" fill="#fff" stroke="#C9CBDC"/><text x="60" y="125">7</text>
+<circle cx="120" cy="120" r="16" fill="#fff" stroke="#C9CBDC"/><text x="120" y="125">5</text>
+</g>
+<text x="250" y="60" font-size="12" fill="#6A7286">smallest (or largest)</text>
+<text x="250" y="78" font-size="12" fill="#6A7286">always on top.</text>
+<text x="250" y="103" font-size="12" fill="#5A56E0">Get min in O(1),</text>
+<text x="250" y="120" font-size="12" fill="#5A56E0">add/remove in O(log n).</text>
+</svg>`;
+
+const svgList = `
+<svg viewBox="0 0 460 90" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<g font-size="14" text-anchor="middle">
+<rect x="20" y="30" width="60" height="38" rx="8" fill="#EDECFD" stroke="#5A56E0"/><text x="50" y="54">1</text>
+<rect x="130" y="30" width="60" height="38" rx="8" fill="#EDECFD" stroke="#5A56E0"/><text x="160" y="54">2</text>
+<rect x="240" y="30" width="60" height="38" rx="8" fill="#EDECFD" stroke="#5A56E0"/><text x="270" y="54">3</text>
+<rect x="350" y="30" width="70" height="38" rx="8" fill="#fff" stroke="#C9CBDC"/><text x="385" y="54" fill="#9AA1B2">null</text>
+</g>
+<path d="M82 49 L128 49" stroke="#5A56E0" stroke-width="2" marker-end="url(#a2)"/>
+<path d="M192 49 L238 49" stroke="#5A56E0" stroke-width="2" marker-end="url(#a2)"/>
+<path d="M302 49 L348 49" stroke="#5A56E0" stroke-width="2" marker-end="url(#a2)"/>
+<defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#5A56E0"/></marker></defs>
+<text x="20" y="86" font-size="11" fill="#6A7286">Each node points to the next. Master reversing pointers and slow/fast pointers.</text>
+</svg>`;
+
+const svgGeneric = (label) => `
+<svg viewBox="0 0 460 90" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<rect x="20" y="24" width="420" height="44" rx="12" fill="#EDECFD" stroke="#5A56E0" stroke-dasharray="6 5"/>
+<text x="230" y="51" font-size="14" text-anchor="middle" fill="#3B37B8">${label}</text>
+</svg>`;
+
+/* ---- shared complexity table builder ---- */
+const cx = rows => `<table class="cxtable"><tr><th>Operation</th><th>Time</th></tr>${
+  rows.map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td></tr>`).join('')}</table>`;
+
+const TOPICS = [
+/* 1 */ {
+  name:"Foundations: Big-O",
+  tag:"Learn to judge how fast and how heavy your code is — before you write it.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>Big-O answers a single question: <b>as the input grows, how fast does the work grow?</b> It ignores the small stuff (constants, one-time setup) and keeps only what dominates when the input gets large.</p>
+    <div class="figure">${svgGeneric("n → 2n → 4n …  how does the work respond?")}</div>
+    <h4>The ladder you must know cold</h4>
+    <ul>
+      <li><code>O(1)</code> — constant. A hash-map lookup. Doesn't care how big the input is.</li>
+      <li><code>O(log n)</code> — you halve the problem each step. Binary search.</li>
+      <li><code>O(n)</code> — you touch each item once. A single loop.</li>
+      <li><code>O(n log n)</code> — sorting. The best comparison sorts live here.</li>
+      <li><code>O(n²)</code> — nested loops over the same data. Often the "brute force" you improve.</li>
+      <li><code>O(2ⁿ)</code>, <code>O(n!)</code> — trying every subset / arrangement. Only OK for tiny n.</li>
+    </ul>
+    <div class="callout"><span class="ic">💡</span><span>The whole game of interviews is turning an <code>O(n²)</code> brute force into <code>O(n)</code> or <code>O(n log n)</code> using the right data structure or pattern. That's it.</span></div>
+    <h4>Read it in 5 seconds</h4>
+    <p>A single loop → <code>O(n)</code>. A loop inside a loop over the same array → <code>O(n²)</code>. Halving each step → <code>O(log n)</code>. Recursion that branches twice each call → often <code>O(2ⁿ)</code>.</p>
+    <div class="callout amazon"><span class="ic">🔥</span><span><b>Amazon signal:</b> they run at massive scale, so a slow solution isn't "wrong", it's a production liability. Always state your complexity out loud and offer the trade-off.</span></div>`,
+  problems:[
+    {n:"Understand & recite the Big-O ladder (no code)",d:"E",freq:"",s:""},
+    {n:"Two Sum — brute force O(n²), then hash-map O(n)",d:"E",freq:"hot",s:"two-sum",b:"Feel the jump from n² to n."},
+    {n:"Contains Duplicate",d:"E",freq:"",s:"contains-duplicate"},
+    {n:"Valid Anagram",d:"E",freq:"",s:"valid-anagram"},
+    {n:"Concatenation of Consecutive Binary Numbers (reason about growth)",d:"M",freq:"",s:"concatenation-of-consecutive-binary-numbers"},
+  ]},
+/* 2 */ {
+  name:"Arrays & Hashing",
+  tag:"The everyday tools: scanning arrays and using hash maps/sets for instant lookup.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>A <b>hash map</b> (dictionary) and <b>hash set</b> give you near-instant "have I seen this?" and "what's paired with this?" answers — <code>O(1)</code> on average. Whenever a brute force is scanning the array again and again to find something, a hash structure usually collapses it to one pass.</p>
+    <div class="figure">${svgArrHash}<div class="figcap">Two Sum: instead of checking every pair (O(n²)), remember numbers you've seen and ask the map for the match.</div></div>
+    <h4>When to reach for it</h4>
+    <ul>
+      <li>"Find the pair / the duplicate / the missing one" → hash set.</li>
+      <li>"Count how many of each" → hash map of counts (frequency map).</li>
+      <li>"Group things that share a key" → map from key → list.</li>
+    </ul>
+    <h4>Worked example — Group Anagrams</h4>
+    <ol class="steps">
+      <li>For each word, sort its letters to make a key ("eat" and "tea" both → "aet").</li>
+      <li>Use that key in a map; append the original word to <code>map[key]</code>.</li>
+      <li>Return the map's values. One pass, no comparing every word to every other.</li>
+    </ol>
+    ${cx([["Lookup / insert (avg)","O(1)"],["Scan all items","O(n)"]])}
+    <div class="callout amazon"><span class="ic">🔥</span><span><b>Amazon signal:</b> Arrays + Strings are ~40% of what they ask. Top K Frequent and Product of Array Except Self show up constantly.</span></div>`,
+  problems:[
+    {n:"Contains Duplicate",d:"E",freq:"",s:"contains-duplicate"},
+    {n:"Valid Anagram",d:"E",freq:"",s:"valid-anagram"},
+    {n:"Two Sum",d:"E",freq:"hot",s:"two-sum"},
+    {n:"Best Time to Buy and Sell Stock",d:"E",freq:"common",s:"best-time-to-buy-and-sell-stock"},
+    {n:"Majority Element",d:"E",freq:"",s:"majority-element"},
+    {n:"Single Number",d:"E",freq:"",s:"single-number"},
+    {n:"Group Anagrams",d:"M",freq:"",s:"group-anagrams"},
+    {n:"Top K Frequent Elements",d:"M",freq:"hot",s:"top-k-frequent-elements"},
+    {n:"Product of Array Except Self",d:"M",freq:"hot",s:"product-of-array-except-self"},
+    {n:"Encode and Decode Strings",d:"M",freq:"",s:"encode-and-decode-strings"},
+    {n:"Longest Consecutive Sequence",d:"M",freq:"common",s:"longest-consecutive-sequence"},
+    {n:"Maximum Subarray (Kadane)",d:"M",freq:"common",s:"maximum-subarray"},
+    {n:"Subarray Sum Equals K",d:"M",freq:"common",s:"subarray-sum-equals-k"},
+    {n:"Sort Colors",d:"M",freq:"",s:"sort-colors"},
+    {n:"First Missing Positive",d:"H",freq:"",s:"first-missing-positive"},
+  ]},
+/* 3 */ {
+  name:"Two Pointers",
+  tag:"Two indices that walk an array cleverly — usually turning O(n²) into O(n).",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>Instead of a nested loop, use <b>two indices</b>. They can start at the two ends and move toward each other, or move together (fast/slow). On <b>sorted</b> data this is magic: you always know which pointer to move.</p>
+    <div class="figure">${svgTwoP}<div class="figcap">Opposite ends: if the sum is too big, pull the right pointer in; too small, push the left out.</div></div>
+    <h4>The two flavours</h4>
+    <ul>
+      <li><b>Opposite ends</b> — sorted arrays, palindromes, "find a pair with sum X", container problems.</li>
+      <li><b>Fast & slow</b> — remove duplicates in place, detect cycles, find the middle.</li>
+    </ul>
+    <h4>Worked example — Valid Palindrome</h4>
+    <ol class="steps">
+      <li>Put one pointer at the start, one at the end.</li>
+      <li>Compare the two characters; if they differ, it's not a palindrome.</li>
+      <li>Step both inward. Meet in the middle → it is one. O(n) time, O(1) space.</li>
+    </ol>
+    ${cx([["Typical two-pointer scan","O(n)"],["Extra space","O(1)"]])}
+    <div class="callout"><span class="ic">💡</span><span>If you see "sorted array" + "find a pair/triplet", think two pointers before you think hash map — it saves the extra space.</span></div>`,
+  problems:[
+    {n:"Valid Palindrome",d:"E",freq:"",s:"valid-palindrome"},
+    {n:"Remove Duplicates from Sorted Array",d:"E",freq:"",s:"remove-duplicates-from-sorted-array"},
+    {n:"Merge Sorted Array",d:"E",freq:"",s:"merge-sorted-array"},
+    {n:"Two Sum II — Sorted",d:"M",freq:"",s:"two-sum-ii-input-array-is-sorted"},
+    {n:"3Sum",d:"M",freq:"common",s:"3sum"},
+    {n:"Container With Most Water",d:"M",freq:"common",s:"container-with-most-water"},
+    {n:"Boats to Save People",d:"M",freq:"",s:"boats-to-save-people"},
+    {n:"Trapping Rain Water",d:"H",freq:"hot",s:"trapping-rain-water"},
+  ]},
+/* 4 */ {
+  name:"Sliding Window",
+  tag:"A moving window over a string/array — the go-to for 'longest/shortest substring' problems.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>Keep a <b>window</b> (a range with a left and right edge) over your data. <b>Grow</b> it by moving the right edge; when the window breaks a rule, <b>shrink</b> it from the left. Because each element enters and leaves at most once, the whole thing is <code>O(n)</code> — even though it feels like it's doing a lot.</p>
+    <div class="figure">${svgWindow}<div class="figcap">The window expands to include new letters and contracts when a rule (e.g. "no repeats") is violated.</div></div>
+    <h4>How to spot it</h4>
+    <p>Trigger words: "longest / shortest / maximum-sum <b>substring</b> or <b>subarray</b>", "at most K", "contains all of…". Almost always a window.</p>
+    <h4>Worked example — Longest Substring Without Repeating Characters</h4>
+    <ol class="steps">
+      <li>Move the right edge forward, adding each character to a set.</li>
+      <li>If the new character is already in the set, shrink from the left until it's gone.</li>
+      <li>Track the biggest window size you ever reached.</li>
+    </ol>
+    ${cx([["Window scan","O(n)"],["Space (chars in window)","O(k)"]])}
+    <div class="callout amazon"><span class="ic">🔥</span><span><b>Amazon signal:</b> Longest Substring Without Repeating Characters and Minimum Window Substring are repeat offenders.</span></div>`,
+  problems:[
+    {n:"Best Time to Buy and Sell Stock",d:"E",freq:"common",s:"best-time-to-buy-and-sell-stock"},
+    {n:"Contains Duplicate II",d:"E",freq:"",s:"contains-duplicate-ii"},
+    {n:"Longest Substring Without Repeating Characters",d:"M",freq:"hot",s:"longest-substring-without-repeating-characters"},
+    {n:"Longest Repeating Character Replacement",d:"M",freq:"common",s:"longest-repeating-character-replacement"},
+    {n:"Permutation in String",d:"M",freq:"",s:"permutation-in-string"},
+    {n:"Fruit Into Baskets",d:"M",freq:"",s:"fruit-into-baskets"},
+    {n:"Minimum Size Subarray Sum",d:"M",freq:"",s:"minimum-size-subarray-sum"},
+    {n:"Minimum Window Substring",d:"H",freq:"common",s:"minimum-window-substring"},
+    {n:"Sliding Window Maximum",d:"H",freq:"common",s:"sliding-window-maximum"},
+  ]},
+/* 5 */ {
+  name:"Prefix Sum",
+  tag:"Precompute running totals so any range sum is instant.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>Build an array where position <code>i</code> holds the sum of everything up to <code>i</code>. Then the sum of any range <code>[l, r]</code> is just <code>prefix[r] − prefix[l−1]</code> — one subtraction instead of a loop.</p>
+    <div class="figure">${svgGeneric("prefix[i] = prefix[i-1] + arr[i]   →   range sum in O(1)")}</div>
+    <p>The same trick, combined with a hash map of "sums I've seen", solves "how many subarrays add up to K" in one pass.</p>
+    ${cx([["Build prefix array","O(n)"],["Any range sum after that","O(1)"]])}
+    <div class="callout"><span class="ic">💡</span><span>Whenever a problem repeatedly asks "sum of this range", precompute prefixes once instead of re-adding.</span></div>`,
+  problems:[
+    {n:"Running Sum of 1d Array",d:"E",freq:"",s:"running-sum-of-1d-array"},
+    {n:"Find Pivot Index",d:"E",freq:"",s:"find-pivot-index"},
+    {n:"Range Sum Query — Immutable",d:"E",freq:"",s:"range-sum-query-immutable"},
+    {n:"Subarray Sum Equals K",d:"M",freq:"common",s:"subarray-sum-equals-k"},
+    {n:"Product of Array Except Self",d:"M",freq:"hot",s:"product-of-array-except-self"},
+    {n:"Contiguous Array",d:"M",freq:"",s:"contiguous-array"},
+    {n:"Range Sum Query 2D — Immutable",d:"M",freq:"",s:"range-sum-query-2d-immutable"},
+  ]},
+/* 6 */ {
+  name:"Stack",
+  tag:"Last-in-first-out — for matching, parsing, and 'next greater' problems.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>A stack only lets you touch the <b>most recently added</b> item (push on top, pop from top). That "most recent" behaviour is exactly what you need for matching brackets, undo, and evaluating expressions.</p>
+    <div class="figure">${svgStack}<div class="figcap">Push and pop happen only at the top — Last In, First Out.</div></div>
+    <h4>The power move: monotonic stack</h4>
+    <p>Keep the stack sorted (say, decreasing). When a new element breaks the order, pop — and each pop answers "what's the next greater/smaller element" for something. Turns an <code>O(n²)</code> scan into <code>O(n)</code>.</p>
+    <h4>Worked example — Valid Parentheses</h4>
+    <ol class="steps">
+      <li>Push every opening bracket.</li>
+      <li>On a closing bracket, pop and check it matches. Mismatch or empty → invalid.</li>
+      <li>Stack empty at the end → all matched.</li>
+    </ol>
+    ${cx([["Push / pop","O(1)"],["Scan the input","O(n)"]])}`,
+  problems:[
+    {n:"Valid Parentheses",d:"E",freq:"common",s:"valid-parentheses"},
+    {n:"Baseball Game",d:"E",freq:"",s:"baseball-game"},
+    {n:"Min Stack",d:"M",freq:"common",s:"min-stack"},
+    {n:"Evaluate Reverse Polish Notation",d:"M",freq:"",s:"evaluate-reverse-polish-notation"},
+    {n:"Generate Parentheses",d:"M",freq:"",s:"generate-parentheses"},
+    {n:"Daily Temperatures (monotonic)",d:"M",freq:"common",s:"daily-temperatures"},
+    {n:"Next Greater Element I",d:"E",freq:"",s:"next-greater-element-i"},
+    {n:"Car Fleet",d:"M",freq:"",s:"car-fleet"},
+    {n:"Asteroid Collision",d:"M",freq:"",s:"asteroid-collision"},
+    {n:"Largest Rectangle in Histogram",d:"H",freq:"",s:"largest-rectangle-in-histogram"},
+  ]},
+/* 7 */ {
+  name:"Binary Search",
+  tag:"Repeatedly halve the search space. Not just for arrays — search on the answer too.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>On <b>sorted</b> data, check the middle. If it's not your target, you can throw away half the data every step — that's why it's <code>O(log n)</code> (a million items in ~20 checks).</p>
+    <div class="figure">${svgBinary}<div class="figcap">Compare with the middle, discard the half that can't contain the answer, repeat.</div></div>
+    <h4>The level-up: binary search on the answer</h4>
+    <p>Many "minimum X that works" problems (minimum ship capacity, minimum eating speed) aren't about a sorted array at all — you binary-search over the <b>range of possible answers</b>, asking "does this value work?" each time.</p>
+    <h4>Watch out</h4>
+    <ul><li>Off-by-one bugs live here. Pin down your loop condition (<code>left &lt;= right</code>) and how you shrink.</li><li>Rotated arrays: figure out which half is sorted first, then decide.</li></ul>
+    ${cx([["Search","O(log n)"],["Space","O(1)"]])}
+    <div class="callout amazon"><span class="ic">🔥</span><span><b>Amazon signal:</b> "Capacity to Ship Packages" and "Koko Eating Bananas" (both search-on-answer) are classic Amazon mediums.</span></div>`,
+  problems:[
+    {n:"Binary Search",d:"E",freq:"",s:"binary-search"},
+    {n:"Search Insert Position",d:"E",freq:"",s:"search-insert-position"},
+    {n:"First Bad Version",d:"E",freq:"",s:"first-bad-version"},
+    {n:"Search a 2D Matrix",d:"M",freq:"",s:"search-a-2d-matrix"},
+    {n:"Koko Eating Bananas",d:"M",freq:"common",s:"koko-eating-bananas"},
+    {n:"Capacity To Ship Packages Within D Days",d:"M",freq:"common",s:"capacity-to-ship-packages-within-d-days"},
+    {n:"Find Minimum in Rotated Sorted Array",d:"M",freq:"common",s:"find-minimum-in-rotated-sorted-array"},
+    {n:"Search in Rotated Sorted Array",d:"M",freq:"common",s:"search-in-rotated-sorted-array"},
+    {n:"Time Based Key-Value Store",d:"M",freq:"",s:"time-based-key-value-store"},
+    {n:"Find Peak Element",d:"M",freq:"",s:"find-peak-element"},
+    {n:"Median of Two Sorted Arrays",d:"H",freq:"",s:"median-of-two-sorted-arrays"},
+  ]},
+/* 8 */ {
+  name:"Linked List",
+  tag:"Nodes connected by pointers. Master reversal and slow/fast pointers.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>A linked list is a chain of nodes, each pointing to the next. There's no indexing — you walk it. The two skills that unlock 80% of these problems are <b>reversing pointers</b> and the <b>slow/fast pointer</b> trick.</p>
+    <div class="figure">${svgList}</div>
+    <h4>The two must-know moves</h4>
+    <ul>
+      <li><b>Reverse:</b> walk the list, flipping each <code>next</code> to point backwards. Keep three pointers: prev, curr, next.</li>
+      <li><b>Slow/fast:</b> one pointer moves 1 step, another moves 2. Finds the middle, detects cycles, and more.</li>
+    </ul>
+    <div class="callout"><span class="ic">💡</span><span>Always consider a <b>dummy head</b> node. It removes annoying "what if the list is empty / we delete the first node" edge cases.</span></div>
+    ${cx([["Traverse","O(n)"],["Insert/delete at a known node","O(1)"]])}
+    <div class="callout amazon"><span class="ic">🔥</span><span><b>Amazon signal:</b> Reverse Linked List, Reorder List, and LRU Cache (list + map) are frequent.</span></div>`,
+  problems:[
+    {n:"Reverse Linked List",d:"E",freq:"hot",s:"reverse-linked-list"},
+    {n:"Merge Two Sorted Lists",d:"E",freq:"common",s:"merge-two-sorted-lists"},
+    {n:"Linked List Cycle",d:"E",freq:"",s:"linked-list-cycle"},
+    {n:"Middle of the Linked List",d:"E",freq:"",s:"middle-of-the-linked-list"},
+    {n:"Remove Nth Node From End of List",d:"M",freq:"",s:"remove-nth-node-from-end-of-list"},
+    {n:"Reorder List",d:"M",freq:"hot",s:"reorder-list"},
+    {n:"Copy List with Random Pointer",d:"M",freq:"common",s:"copy-list-with-random-pointer"},
+    {n:"Add Two Numbers",d:"M",freq:"",s:"add-two-numbers"},
+    {n:"Find the Duplicate Number",d:"M",freq:"",s:"find-the-duplicate-number"},
+    {n:"LRU Cache",d:"M",freq:"hot",s:"lru-cache"},
+    {n:"Merge k Sorted Lists",d:"H",freq:"common",s:"merge-k-sorted-lists"},
+    {n:"Reverse Nodes in k-Group",d:"H",freq:"",s:"reverse-nodes-in-k-group"},
+  ]},
+/* 9 */ {
+  name:"Trees",
+  tag:"Binary trees & BSTs. Almost every problem is recursion in disguise.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>A tree is a node with a left and right child, each of which is… another tree. That self-similarity means <b>recursion</b> is your default tool: solve for the children, then combine for the current node.</p>
+    <div class="figure">${svgTree}</div>
+    <h4>Two traversal families</h4>
+    <ul>
+      <li><b>DFS</b> (recursion): pre/in/post-order. Great for "compute something about each subtree".</li>
+      <li><b>BFS</b> (a queue): level by level. Great for "level order", "right side view", shortest depth.</li>
+    </ul>
+    <p>A <b>BST</b> adds a rule: left subtree &lt; node &lt; right subtree. That makes search <code>O(h)</code> and gives sorted order via in-order traversal.</p>
+    ${cx([["Balanced tree op","O(log n)"],["Visit every node","O(n)"]])}
+    <div class="callout amazon"><span class="ic">🔥</span><span><b>Amazon signal:</b> Level Order Traversal, Validate BST, and Serialize/Deserialize are common.</span></div>`,
+  problems:[
+    {n:"Invert Binary Tree",d:"E",freq:"",s:"invert-binary-tree"},
+    {n:"Maximum Depth of Binary Tree",d:"E",freq:"",s:"maximum-depth-of-binary-tree"},
+    {n:"Diameter of Binary Tree",d:"E",freq:"",s:"diameter-of-binary-tree"},
+    {n:"Balanced Binary Tree",d:"E",freq:"",s:"balanced-binary-tree"},
+    {n:"Same Tree",d:"E",freq:"",s:"same-tree"},
+    {n:"Subtree of Another Tree",d:"E",freq:"",s:"subtree-of-another-tree"},
+    {n:"Lowest Common Ancestor of a BST",d:"M",freq:"",s:"lowest-common-ancestor-of-a-binary-search-tree"},
+    {n:"Binary Tree Level Order Traversal",d:"M",freq:"hot",s:"binary-tree-level-order-traversal"},
+    {n:"Binary Tree Right Side View",d:"M",freq:"",s:"binary-tree-right-side-view"},
+    {n:"Validate Binary Search Tree",d:"M",freq:"common",s:"validate-binary-search-tree"},
+    {n:"Kth Smallest Element in a BST",d:"M",freq:"",s:"kth-smallest-element-in-a-bst"},
+    {n:"Construct Tree from Preorder & Inorder",d:"M",freq:"",s:"construct-binary-tree-from-preorder-and-inorder-traversal"},
+    {n:"Lowest Common Ancestor of a Binary Tree",d:"M",freq:"",s:"lowest-common-ancestor-of-a-binary-tree"},
+    {n:"Binary Tree Maximum Path Sum",d:"H",freq:"common",s:"binary-tree-maximum-path-sum"},
+    {n:"Serialize and Deserialize Binary Tree",d:"H",freq:"common",s:"serialize-and-deserialize-binary-tree"},
+  ]},
+/* 10 */ {
+  name:"Heap / Priority Queue",
+  tag:"Always-sorted-at-the-top structure. The tool for Top-K and streaming problems.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>A heap keeps the smallest (min-heap) or largest (max-heap) element instantly available at the top, while add/remove stay cheap at <code>O(log n)</code>. You don't keep everything sorted — just enough to know the extreme.</p>
+    <div class="figure">${svgHeap}</div>
+    <h4>The signature use: Top-K</h4>
+    <p>To find the K largest of a stream, keep a min-heap of size K. Each new item: push it, and if the heap exceeds K, pop the smallest. What remains are the K largest — in <code>O(n log k)</code>, never sorting everything.</p>
+    <p>Two heaps (a max-heap + min-heap) let you track a running <b>median</b> as numbers stream in.</p>
+    ${cx([["Peek min/max","O(1)"],["Push / pop","O(log n)"]])}
+    <div class="callout amazon"><span class="ic">⭐</span><span><b>Amazon signal:</b> K Closest Points, Task Scheduler, and Find Median from Data Stream are common heap problems.</span></div>`,
+  problems:[
+    {n:"Kth Largest Element in a Stream",d:"E",freq:"",s:"kth-largest-element-in-a-stream"},
+    {n:"Last Stone Weight",d:"E",freq:"",s:"last-stone-weight"},
+    {n:"K Closest Points to Origin",d:"M",freq:"common",s:"k-closest-points-to-origin"},
+    {n:"Kth Largest Element in an Array",d:"M",freq:"common",s:"kth-largest-element-in-an-array"},
+    {n:"Task Scheduler",d:"M",freq:"common",s:"task-scheduler"},
+    {n:"Reorganize String",d:"M",freq:"",s:"reorganize-string"},
+    {n:"Design Twitter",d:"M",freq:"",s:"design-twitter"},
+    {n:"Find Median from Data Stream",d:"H",freq:"common",s:"find-median-from-data-stream"},
+  ]},
+/* 11 */ {
+  name:"Backtracking",
+  tag:"Try a choice, recurse, undo it. The engine for subsets, permutations, and grids.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>Build a solution one choice at a time. At each step: <b>choose</b> an option, <b>recurse</b> to go deeper, then <b>un-choose</b> (backtrack) to try the next option. It explores the whole tree of possibilities but prunes dead branches early.</p>
+    <div class="figure">${svgGeneric("choose → explore → un-choose → try next")}</div>
+    <h4>How to recognise it</h4>
+    <p>"Generate all…", "find all combinations/permutations/subsets", "can we place things so that…". If you need <b>every</b> valid arrangement, it's backtracking.</p>
+    <div class="callout"><span class="ic">💡</span><span>The template is always the same: a recursive function with a "current path", a base case that records a finished path, and a loop that tries each choice.</span></div>
+    ${cx([["Subsets","O(2ⁿ)"],["Permutations","O(n!)"]])}`,
+  problems:[
+    {n:"Subsets",d:"M",freq:"",s:"subsets"},
+    {n:"Combination Sum",d:"M",freq:"",s:"combination-sum"},
+    {n:"Permutations",d:"M",freq:"",s:"permutations"},
+    {n:"Subsets II",d:"M",freq:"",s:"subsets-ii"},
+    {n:"Combination Sum II",d:"M",freq:"",s:"combination-sum-ii"},
+    {n:"Word Search",d:"M",freq:"common",s:"word-search"},
+    {n:"Palindrome Partitioning",d:"M",freq:"",s:"palindrome-partitioning"},
+    {n:"Letter Combinations of a Phone Number",d:"M",freq:"",s:"letter-combinations-of-a-phone-number"},
+    {n:"N-Queens",d:"H",freq:"",s:"n-queens"},
+  ]},
+/* 12 */ {
+  name:"Tries",
+  tag:"A tree of characters for lightning-fast prefix search.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>A trie stores words as paths of characters. Shared prefixes share nodes, so checking "is there a word starting with 'app'?" is as fast as walking three nodes — independent of how many words you stored.</p>
+    <div class="figure">${svgGeneric("root → c → a → t*   /   c → a → r*   (shared 'ca' prefix)")}</div>
+    <p>Each node has a map of children and a flag marking "a word ends here". Autocomplete, spell-check, and word-search-on-a-grid all lean on this.</p>
+    ${cx([["Insert / search a word","O(word length)"],["Space","O(total chars)"]])}
+    <div class="callout amazon"><span class="ic">⭐</span><span><b>Amazon signal:</b> Implement Trie and Word Search II (trie + backtracking) appear at SDE level.</span></div>`,
+  problems:[
+    {n:"Implement Trie (Prefix Tree)",d:"M",freq:"common",s:"implement-trie-prefix-tree"},
+    {n:"Design Add and Search Words Data Structure",d:"M",freq:"",s:"design-add-and-search-words-data-structure"},
+    {n:"Word Search II",d:"H",freq:"common",s:"word-search-ii"},
+  ]},
+/* 13 */ {
+  name:"Graphs",
+  tag:"Nodes and edges. Grid problems are graphs too. BFS, DFS, topological sort, union-find.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>A graph is nodes connected by edges. A 2D grid is secretly a graph (each cell connects to its neighbours). Two traversals do most of the work: <b>BFS</b> (a queue, explores layer by layer — best for shortest path in unweighted graphs) and <b>DFS</b> (recursion/stack, goes deep — best for connectivity and cycles).</p>
+    <div class="figure">${svgGraph}</div>
+    <h4>Three patterns to know</h4>
+    <ul>
+      <li><b>Flood fill / islands:</b> DFS or BFS from each unvisited cell, mark what you reach.</li>
+      <li><b>Topological sort:</b> ordering tasks with prerequisites (Course Schedule).</li>
+      <li><b>Union-Find (DSU):</b> quickly answer "are these two in the same group?" — great for connectivity.</li>
+    </ul>
+    ${cx([["BFS / DFS","O(V + E)"],["Union-Find op (amortised)","~O(1)"]])}
+    <div class="callout amazon"><span class="ic">🔥</span><span><b>Amazon signal:</b> Number of Islands, Course Schedule, and Word Ladder are heavily reported.</span></div>`,
+  problems:[
+    {n:"Flood Fill",d:"E",freq:"",s:"flood-fill"},
+    {n:"Number of Islands",d:"M",freq:"hot",s:"number-of-islands"},
+    {n:"Max Area of Island",d:"M",freq:"",s:"max-area-of-island"},
+    {n:"Clone Graph",d:"M",freq:"common",s:"clone-graph"},
+    {n:"Rotting Oranges",d:"M",freq:"common",s:"rotting-oranges"},
+    {n:"Pacific Atlantic Water Flow",d:"M",freq:"",s:"pacific-atlantic-water-flow"},
+    {n:"Surrounded Regions",d:"M",freq:"",s:"surrounded-regions"},
+    {n:"Course Schedule",d:"M",freq:"hot",s:"course-schedule"},
+    {n:"Course Schedule II",d:"M",freq:"",s:"course-schedule-ii"},
+    {n:"Number of Connected Components",d:"M",freq:"",s:"number-of-connected-components-in-an-undirected-graph"},
+    {n:"Redundant Connection (union-find)",d:"M",freq:"",s:"redundant-connection"},
+    {n:"Word Ladder",d:"H",freq:"hot",s:"word-ladder"},
+    {n:"Alien Dictionary (topo sort)",d:"H",freq:"common",s:"alien-dictionary"},
+  ]},
+/* 14 */ {
+  name:"Advanced Graphs",
+  tag:"Weighted shortest paths & minimum spanning trees — Dijkstra, Bellman-Ford, Prim.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>When edges have <b>weights</b> (distances, costs), plain BFS isn't enough. <b>Dijkstra</b> (a heap-driven BFS) finds shortest paths with non-negative weights. <b>Bellman-Ford</b> handles limited steps / negative edges. <b>Prim/Kruskal</b> build a minimum spanning tree — the cheapest way to connect everything.</p>
+    <div class="figure">${svgGeneric("Dijkstra: always expand the cheapest-so-far node (min-heap)")}</div>
+    <p>These are the harder tier — usually SDE-2/bar-raiser, but worth one clean pass so you're not blindsided.</p>
+    ${cx([["Dijkstra","O(E log V)"],["MST (Prim)","O(E log V)"]])}`,
+  problems:[
+    {n:"Network Delay Time (Dijkstra)",d:"M",freq:"",s:"network-delay-time"},
+    {n:"Cheapest Flights Within K Stops",d:"M",freq:"common",s:"cheapest-flights-within-k-stops"},
+    {n:"Min Cost to Connect All Points (MST)",d:"M",freq:"",s:"min-cost-to-connect-all-points"},
+    {n:"Path with Minimum Effort",d:"M",freq:"",s:"path-with-minimum-effort"},
+    {n:"Reconstruct Itinerary",d:"H",freq:"",s:"reconstruct-itinerary"},
+    {n:"Swim in Rising Water",d:"H",freq:"",s:"swim-in-rising-water"},
+  ]},
+/* 15 */ {
+  name:"1-D Dynamic Programming",
+  tag:"Break a problem into overlapping subproblems and reuse the answers. The DP on-ramp.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>DP = recursion + memory. You break a big problem into smaller versions of itself, and because those small versions repeat, you <b>store</b> each answer once and reuse it. "1-D" means one changing variable (an index or amount).</p>
+    <div class="figure">${svgDP}<div class="figcap">Fibonacci-style: each answer is built from earlier answers you already computed.</div></div>
+    <h4>How to build a DP</h4>
+    <ol class="steps">
+      <li>Define the state: "dp[i] = the best answer considering the first i items".</li>
+      <li>Find the recurrence: how does dp[i] depend on dp[i-1], dp[i-2]…?</li>
+      <li>Set the base cases, then fill the table bottom-up.</li>
+    </ol>
+    <div class="callout"><span class="ic">💡</span><span>Start every DP by writing the plain recursion first, then add memoization. Don't jump straight to the table — you'll get the recurrence wrong.</span></div>
+    ${cx([["Typical 1-D DP","O(n)"],["Space (often reducible)","O(n) → O(1)"]])}
+    <div class="callout amazon"><span class="ic">⭐</span><span><b>Amazon signal:</b> House Robber, Coin Change, Decode Ways, and Word Break are frequent.</span></div>`,
+  problems:[
+    {n:"Climbing Stairs",d:"E",freq:"",s:"climbing-stairs"},
+    {n:"Min Cost Climbing Stairs",d:"E",freq:"",s:"min-cost-climbing-stairs"},
+    {n:"House Robber",d:"M",freq:"common",s:"house-robber"},
+    {n:"House Robber II",d:"M",freq:"",s:"house-robber-ii"},
+    {n:"Coin Change",d:"M",freq:"common",s:"coin-change"},
+    {n:"Longest Palindromic Substring",d:"M",freq:"common",s:"longest-palindromic-substring"},
+    {n:"Palindromic Substrings",d:"M",freq:"",s:"palindromic-substrings"},
+    {n:"Decode Ways",d:"M",freq:"common",s:"decode-ways"},
+    {n:"Maximum Product Subarray",d:"M",freq:"",s:"maximum-product-subarray"},
+    {n:"Word Break",d:"M",freq:"common",s:"word-break"},
+    {n:"Longest Increasing Subsequence",d:"M",freq:"common",s:"longest-increasing-subsequence"},
+    {n:"Partition Equal Subset Sum",d:"M",freq:"",s:"partition-equal-subset-sum"},
+  ]},
+/* 16 */ {
+  name:"2-D Dynamic Programming",
+  tag:"DP with two changing variables — grids and two-string problems. The high-signal tier.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>Same DP thinking, but now the state has <b>two</b> dimensions — usually "position in string A" and "position in string B", or a row and column in a grid. You fill a 2D table.</p>
+    <div class="figure">${svgGeneric("dp[i][j] depends on dp[i-1][j], dp[i][j-1], dp[i-1][j-1]")}</div>
+    <p>Edit Distance, Longest Common Subsequence, and grid path-counting all live here. They're harder but high-value — clearing a 2D DP in an interview is a strong signal.</p>
+    ${cx([["Fill the table","O(m·n)"],["Space","O(m·n)"]])}
+    <div class="callout amazon"><span class="ic">⭐</span><span><b>Amazon signal:</b> Edit Distance and Longest Common Subsequence show up; Unique Paths is a gentle warm-up.</span></div>`,
+  problems:[
+    {n:"Unique Paths",d:"M",freq:"",s:"unique-paths"},
+    {n:"Longest Common Subsequence",d:"M",freq:"common",s:"longest-common-subsequence"},
+    {n:"Coin Change II",d:"M",freq:"",s:"coin-change-ii"},
+    {n:"Target Sum",d:"M",freq:"",s:"target-sum"},
+    {n:"Best Time to Buy/Sell Stock with Cooldown",d:"M",freq:"",s:"best-time-to-buy-and-sell-stock-with-cooldown"},
+    {n:"Interleaving String",d:"M",freq:"",s:"interleaving-string"},
+    {n:"Edit Distance",d:"H",freq:"common",s:"edit-distance"},
+    {n:"Distinct Subsequences",d:"H",freq:"",s:"distinct-subsequences"},
+    {n:"Burst Balloons",d:"H",freq:"",s:"burst-balloons"},
+    {n:"Regular Expression Matching",d:"H",freq:"",s:"regular-expression-matching"},
+  ]},
+/* 17 */ {
+  name:"Greedy",
+  tag:"Take the locally best choice at each step — when you can prove it leads to the global best.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>A greedy algorithm makes the choice that looks best <b>right now</b>, never reconsidering. It's fast and simple — but only correct when a local best guarantees a global best. The hard part isn't coding it; it's <b>proving</b> greed works (or spotting a counterexample where it doesn't).</p>
+    <div class="figure">${svgGeneric("at each step, grab the best available option — and prove it's safe")}</div>
+    <p>Classic wins: interval scheduling (always take the earliest finishing), jump games, and problems where sorting first makes the greedy choice obvious.</p>
+    <div class="callout"><span class="ic">💡</span><span>If greedy feels too easy to be right, test it on a small tricky case. If it breaks, you probably need DP instead.</span></div>`,
+  problems:[
+    {n:"Maximum Subarray",d:"M",freq:"common",s:"maximum-subarray"},
+    {n:"Jump Game",d:"M",freq:"common",s:"jump-game"},
+    {n:"Jump Game II",d:"M",freq:"",s:"jump-game-ii"},
+    {n:"Gas Station",d:"M",freq:"",s:"gas-station"},
+    {n:"Hand of Straights",d:"M",freq:"",s:"hand-of-straights"},
+    {n:"Merge Triplets to Form Target Triplet",d:"M",freq:"",s:"merge-triplets-to-form-target-triplet"},
+    {n:"Partition Labels",d:"M",freq:"common",s:"partition-labels"},
+    {n:"Valid Parenthesis String",d:"M",freq:"",s:"valid-parenthesis-string"},
+  ]},
+/* 18 */ {
+  name:"Intervals",
+  tag:"Sort by start or end, then sweep. A small family with big interview payoff.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>Almost every interval problem starts the same way: <b>sort the intervals</b> (by start, sometimes by end), then walk through them once, merging or comparing neighbours. Sorting turns a tangled overlap problem into a clean single pass.</p>
+    <div class="figure">${svgGeneric("sort by start →  merge when current.start ≤ previous.end")}</div>
+    <p>Meeting-room problems (how many rooms do we need?) use a min-heap of end times, or a sweep of start/end events.</p>
+    ${cx([["Sort","O(n log n)"],["Merge pass","O(n)"]])}
+    <div class="callout amazon"><span class="ic">🔥</span><span><b>Amazon signal:</b> Merge Intervals and Meeting Rooms II are classics you should be able to write cold.</span></div>`,
+  problems:[
+    {n:"Meeting Rooms",d:"E",freq:"common",s:"meeting-rooms"},
+    {n:"Insert Interval",d:"M",freq:"",s:"insert-interval"},
+    {n:"Merge Intervals",d:"M",freq:"hot",s:"merge-intervals"},
+    {n:"Non-overlapping Intervals",d:"M",freq:"",s:"non-overlapping-intervals"},
+    {n:"Meeting Rooms II",d:"M",freq:"common",s:"meeting-rooms-ii"},
+    {n:"Minimum Interval to Include Each Query",d:"H",freq:"",s:"minimum-interval-to-include-each-query"},
+  ]},
+/* 19 */ {
+  name:"Math & Geometry",
+  tag:"Matrix manipulation and number puzzles that show up as warm-ups.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>This is a grab-bag: rotating a matrix in place, walking it in a spiral, or number tricks like fast exponentiation. There's no single pattern — the skill is translating a physical description ("rotate 90°") into clean index math without an extra copy.</p>
+    <div class="figure">${svgGeneric("rotate in place = transpose, then reverse each row")}</div>
+    <p>Keep a few recipes handy: transpose+reverse for rotation, layer-by-layer for spirals, and fast power (halving the exponent) for Pow(x, n).</p>`,
+  problems:[
+    {n:"Happy Number",d:"E",freq:"",s:"happy-number"},
+    {n:"Plus One",d:"E",freq:"",s:"plus-one"},
+    {n:"Rotate Image",d:"M",freq:"",s:"rotate-image"},
+    {n:"Spiral Matrix",d:"M",freq:"common",s:"spiral-matrix"},
+    {n:"Set Matrix Zeroes",d:"M",freq:"",s:"set-matrix-zeroes"},
+    {n:"Pow(x, n)",d:"M",freq:"",s:"powx-n"},
+    {n:"Multiply Strings",d:"M",freq:"",s:"multiply-strings"},
+    {n:"Max Points on a Line",d:"H",freq:"",s:"max-points-on-a-line"},
+  ]},
+/* 20 */ {
+  name:"Bit Manipulation",
+  tag:"XOR tricks and bit counting — short topics that occasionally decide a round.",
+  lesson:`
+    <h4>The one idea</h4>
+    <p>Numbers are bits, and a few operations let you do surprising things fast. The star is <b>XOR</b>: <code>a ^ a = 0</code> and <code>a ^ 0 = a</code>, so XOR-ing a whole array cancels every pair and leaves the lonely single number — no extra space.</p>
+    <div class="figure">${svgGeneric("XOR cancels pairs:  4 ^ 1 ^ 4 = 1")}</div>
+    <p>Other handy moves: <code>n & (n-1)</code> clears the lowest set bit (count bits fast), and shifts multiply/divide by powers of two.</p>`,
+  problems:[
+    {n:"Single Number",d:"E",freq:"",s:"single-number"},
+    {n:"Number of 1 Bits",d:"E",freq:"",s:"number-of-1-bits"},
+    {n:"Counting Bits",d:"E",freq:"",s:"counting-bits"},
+    {n:"Reverse Bits",d:"E",freq:"",s:"reverse-bits"},
+    {n:"Missing Number",d:"E",freq:"",s:"missing-number"},
+    {n:"Sum of Two Integers",d:"M",freq:"",s:"sum-of-two-integers"},
+    {n:"Reverse Integer",d:"M",freq:"",s:"reverse-integer"},
+  ]},
+];
+
+/* ---- diagram per topic (hero) fallback map already inlined above ---- */
+
+/* ================= STATE + STORAGE ================= */
+const KEY="algopath-v1";
+let state={done:{},name:"",lastTopic:0,tab:"learn",filter:"all"};
+let mem=false;
+function load(){
+  try{const r=localStorage.getItem(KEY);if(r)state=Object.assign(state,JSON.parse(r));}
+  catch(e){mem=true;}
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){mem=true;}
+}
+// assign ids
+let TOTAL=0;
+TOPICS.forEach((t,ti)=>t.problems.forEach((p,pi)=>{p.id=ti+"_"+pi;TOTAL++;}));
+
+function isDone(id){return !!state.done[id];}
+function topicDone(ti){return TOPICS[ti].problems.filter(p=>isDone(p.id)).length;}
+function totalDone(){return Object.values(state.done).filter(Boolean).length;}
+
+/* ================= RENDER ================= */
+const nav=document.getElementById('nav');
+const main=document.getElementById('main');
+
+function renderNav(){
+  nav.innerHTML="";
+  TOPICS.forEach((t,ti)=>{
+    const done=topicDone(ti),tot=t.problems.length,frac=done/tot;
+    const R=10,C=2*Math.PI*R,off=C*(1-frac);
+    const item=document.createElement('div');
+    item.className="navitem"+(ti===state.lastTopic?" active":"");
+    item.innerHTML=`
+      <span class="nnum">${String(ti+1).padStart(2,'0')}</span>
+      <span class="nname">${t.name}</span>
+      <svg class="ring" viewBox="0 0 26 26">
+        <circle class="bgc" cx="13" cy="13" r="${R}"></circle>
+        <circle class="fgc" cx="13" cy="13" r="${R}" transform="rotate(-90 13 13)"
+          stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"
+          style="stroke:${frac===1?'#12A150':'#5A56E0'}"></circle>
+        <text class="nmini" x="13" y="16" text-anchor="middle">${done}</text>
+      </svg>`;
+    item.onclick=()=>{state.lastTopic=ti;save();renderNav();renderMain();
+      if(window.innerWidth<=860)document.getElementById('side').classList.remove('open');
+      window.scrollTo({top:0,behavior:'smooth'});};
+    nav.appendChild(item);
+  });
+}
+
+function renderHeader(){
+  const d=totalDone(),pct=Math.round(d/TOTAL*100);
+  document.getElementById('oFill').style.width=pct+"%";
+  document.getElementById('oLab').textContent=`${d} / ${TOTAL} · ${pct}%`;
+  document.getElementById('nameIn').value=state.name||"";
+}
+
+function renderMain(){
+  const ti=state.lastTopic,t=TOPICS[ti];
+  const done=topicDone(ti),tot=t.problems.length;
+  main.innerHTML=`
+    <div class="crumb">Topic ${String(ti+1).padStart(2,'0')} of ${TOPICS.length}</div>
+    <h1 class="ttl">${t.name}</h1>
+    <p class="tag">${t.tag}</p>
+    <div class="tabs">
+      <button class="tab ${state.tab==='learn'?'active':''}" data-tab="learn">Learn</button>
+      <button class="tab ${state.tab==='practice'?'active':''}" data-tab="practice">Practice<span class="pill">${done}/${tot}</span></button>
+    </div>
+    <div id="tabbody"></div>`;
+  main.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;save();renderMain();});
+  document.getElementById('tabbody').innerHTML = state.tab==='learn'?learnHTML(t):practiceHTML(t,ti);
+  if(state.tab==='practice')wireProblems(ti);
+}
+
+function learnHTML(t){return `<div class="lesson">${t.lesson}</div>`;}
+
+function practiceHTML(t,ti){
+  const f=state.filter;
+  const chips=[["all","All"],["hot","🔥 Amazon top"],["todo","Unsolved"],["E","Easy"],["M","Medium"],["H","Hard"]];
+  const rows=t.problems.map((p,i)=>({p,i})).filter(({p})=>{
+    if(f==="all")return true; if(f==="hot")return p.freq==="hot";
+    if(f==="todo")return !isDone(p.id); return p.d===f;
+  });
+  return `
+  <div class="pintro">
+    <div class="note">Work top to bottom — problems are ordered easy → hard. Aim to clear the 🔥 and ⭐ tagged ones first; those recur in real Amazon loops. Stuck? Hit the 💬 button to ask me about that exact problem.</div>
+  </div>
+  <div class="filters">${chips.map(c=>`<button class="fchip ${c[0]==='hot'?'hot':''} ${f===c[0]?'active':''}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>
+  <div id="plist">
+  ${rows.length?rows.map(({p,i})=>{
+    const flag=p.freq==="hot"?`<span class="freq" title="Amazon high-frequency">🔥</span>`
+      :p.freq==="common"?`<span class="freq" title="Commonly asked">⭐</span>`:``;
+    const link=LC(p.s);
+    const nm=link?`<a class="pn" href="${link}" target="_blank" rel="noopener">${p.n}</a>`:`<span class="pn">${p.n}</span>`;
+    return `<div class="prob ${isDone(p.id)?'done':''}">
+      <span class="idx">${i+1}</span>
+      <input type="checkbox" class="cb" data-id="${p.id}" ${isDone(p.id)?'checked':''} aria-label="mark solved">
+      <div class="pmid">${nm}${p.b?`<div class="pblurb">${p.b}</div>`:''}</div>
+      <div class="pright">${flag}<span class="diff ${p.d}">${p.d}</span>
+        <button class="ask" title="Ask Claude about this" data-ask="${encodeURIComponent(p.n)}" data-topic="${encodeURIComponent(t.name)}" data-diff="${p.d}">💬</button>
+      </div>
+    </div>`;
+  }).join(''):`<div class="note" style="padding:24px;text-align:center;color:var(--faint)">Nothing here with this filter — try "All".</div>`}
+  </div>`;
+}
+
+function wireProblems(ti){
+  main.querySelectorAll('.cb').forEach(cb=>cb.onchange=()=>{
+    state.done[cb.dataset.id]=cb.checked;save();
+    renderNav();renderHeader();renderMain();
+  });
+  main.querySelectorAll('.fchip').forEach(c=>c.onclick=()=>{state.filter=c.dataset.f;save();renderMain();});
+  main.querySelectorAll('.ask').forEach(a=>a.onclick=()=>{
+    const name=decodeURIComponent(a.dataset.ask),topic=decodeURIComponent(a.dataset.topic),diff=a.dataset.diff;
+    const dl={E:"Easy",M:"Medium",H:"Hard"}[diff];
+    const msg=`Doubt from my DSA site 📚\nTopic: ${topic}\nProblem: ${name} (${dl})\n\nMy question: `;
+    copy(msg,`Copied a doubt about "${name}" — paste it to Claude and add your question.`);
+  });
+}
+
+/* ================= EXPORT / COPY ================= */
+function copy(text,msg){
+  const done=()=>toast(msg||"Copied!");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  }else fallbackCopy(text,done);
+}
+function fallbackCopy(text,cb){
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);cb&&cb();
+}
+function buildExport(){
+  const d=totalDone(),pct=Math.round(d/TOTAL*100);
+  const name=state.name?` (${state.name})`:"";
+  let lines=[`My DSA progress${name} — paste to Claude 📚`,`Overall: ${d}/${TOTAL} solved (${pct}%)`,`Currently on: ${TOPICS[state.lastTopic].name}`,``,`By topic:`];
+  TOPICS.forEach((t,ti)=>{const dn=topicDone(ti);lines.push(`- ${t.name}: ${dn}/${t.problems.length}${dn===t.problems.length&&dn>0?" ✅":""}`);});
+  lines.push(``,`Ask me anything about where I'm stuck!`);
+  return lines.join('\n');
+}
+
+/* toast */
+let toastT;
+function toast(msg){const el=document.getElementById('toast');el.innerHTML=`✅ ${msg}`;el.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3200);}
+
+/* ================= WIRE GLOBAL ================= */
+document.getElementById('exportBtn').onclick=()=>copy(buildExport(),"Progress copied — paste it into your chat with Claude.");
+document.getElementById('nameIn').oninput=e=>{state.name=e.target.value.trim();save();};
+document.getElementById('menuBtn').onclick=()=>document.getElementById('side').classList.toggle('open');
+
+/* ================= INIT ================= */
+load();renderNav();renderHeader();renderMain();
+if(mem)setTimeout(()=>toast("Heads up: progress won't save in this preview. It saves once you open the deployed/downloaded page in a browser tab."),600);
+</script>
+</body>
+</html>
